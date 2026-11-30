@@ -1,285 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ANGEL | Engineering Command Center</title>
+<link href="styles.css" rel="stylesheet"/>
+<style>
+   /* Your existing styles (unchanged) */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background-image: url("https://wallpapercave.com/wp/wc1796753.jpg");
+    background-size:inherit;
+    background-position:top;
+    background-repeat: no-repeat;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.icon-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    height: 100vh;
+    width: 100vw;
+}
+
+.icon-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #0b0b0b;
+    transition: background-color 0.3s ease;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: rgba(6, 28, 54, 0.5);
+    box-shadow: 0 4px 8px rgba(180, 136, 211, 0.1);
+    margin: 10px;
+    text-decoration: none;
+    color: #4e6ce6;
+}
+
+.icon-button img {
+    max-width: 70%;
+    max-height: 70%;
+    margin-bottom: 10px;
+}
+
+.icon-button:hover {
+    background-color: rgba(0, 162, 255, 0.5);
+}
+
+#show {
+    font-size: 24px;
+    color: #000000;
+    text-align: center;
+}
+
+#clock {
+    font-size: 35px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    background-color: rgb(71, 166, 255);
+    color: black;
+    padding: 20px 20px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+a, button {
+    text-decoration: none;
+    color: black;
+}
+
+a:hover {
+    background-color: rgba(0, 162, 255, 0.5);
+}
+
+button:hover {
+    background-color: rgba(0, 162, 255, 0.5);
+}
+
+button {
+    background-color: rgba(255, 255, 215, 0.5);
+    font-size: 48px;
+    font-weight: bold;
+    max-width: 90%;
+    max-height: 90%;
+    border: none;
+    margin-bottom: 10px;
+}
+
+/* Updated Dropdown Styles */
+.dropdown {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% - 10px); /* Pull up to overlap button’s margin */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 162, 255, 0.5);
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    list-style: none;
+    padding: 0;
+    margin: 0; /* Remove margin */
+    min-width: 120px;
+    z-index: 1000;
+}
+
+.dropdown-menu li {
+    padding: 0;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    background: none;
+    transition: background-color 0.2s;
+}
+
+.dropdown-menu li a:hover {
+    background-color: rgba(0, 162, 255, 0.5);
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Ensure hover persists */
+.dropdown:hover .icon-button {
+    background-color: rgba(0, 162, 255, 0.5);
+}
+
+/* Override global a:hover for dropdown */
+.dropdown-menu a:hover {
+    background-color: #e0e0e0 !important;
+} 
+        </style>
 
 <style>
-    /* Additional styling for existing grid */
-    .icon-container > .icon-button {
-        position: relative;
-        overflow: hidden;
-    }
-
-    .shortcut-label {
-        position: absolute;
-        bottom: 8px;
-        left: 6px;
-        right: 6px;
-        padding: 6px;
-        border-radius: 6px;
-        background: rgba(8, 15, 25, 0.86);
-        color: white;
-        font: 600 12px system-ui, sans-serif;
-        text-align: center;
-        pointer-events: none;
-    }
-
-    /* Dual-link tiles */
-    .shortcut-pair {
-        position: relative;
-        min-width: 0;
-        overflow: hidden;
-    }
-
-    .pair-primary {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding-bottom: 42px;
-    }
-
-    .pair-primary img {
-        max-width: 65%;
-        max-height: 90%;
-        object-fit: contain;
-    }
-
-    .pair-label {
-        position: absolute;
-        bottom: 8px;
-        padding: 8px 4px;
-        border-radius: 6px;
-        background: rgba(8, 15, 25, 0.9);
-        color: white;
-        font: 600 12px system-ui, sans-serif;
-        text-decoration: none;
-        text-align: center;
-    }
-
-    .pair-primary .pair-label {
-        left: 6px;
-        right: calc(50% + 3px);
-    }
-
-    .pair-secondary {
-        left: calc(50% + 3px);
-        right: 6px;
-        z-index: 2;
-    }
-
-    .pair-secondary:hover {
-        background: #2563eb;
-    }
-</style>
-
-<!-- Image fallback handler -->
-<script>
-    const fallbackImage =
-        "https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&w=0&k=20&c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw=";
-
-    document.addEventListener("error", function(event) {
-        const img = event.target;
-
-        if (
-            img.tagName === "IMG" &&
-            img.closest(".icon-container") &&
-            !img.dataset.fallbackUsed
-        ) {
-            img.dataset.fallbackUsed = "true";
-            img.src = fallbackImage;
-        }
-    }, true);
-</script>
-
+/* Multi-link tiles: same wallpaper, same translucent card style. */
+.icon-container { grid-template-columns: repeat(6, minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr)); }
+.icon-container > .multi-tile {
+  position: relative; display: grid; grid-template-rows: minmax(0,1fr) auto;
+  min-width: 0; min-height: 0; padding: 8px; gap: 6px; overflow: hidden;
+}
+.multi-tile .tile-logo {
+  display:flex; align-items:center; justify-content:center;
+  min-height:0; min-width:0; width:100%; height:100%; border-radius:6px;
+}
+.multi-tile .tile-logo img { max-width:70%; max-height:90%; width:auto; height:auto; object-fit:contain; margin:0; }
+.multi-tile .tile-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; width:100%; }
+.multi-tile .tile-links a {
+  display:flex; align-items:center; justify-content:center; min-height:30px;
+  min-width:0; padding:5px 3px; background:rgba(8,15,25,.90); color:#fff;
+  text-align:center; font:600 clamp(10px,.72vw,13px)/1.2 system-ui,sans-serif;
+  border:1px solid rgba(255,255,255,.14); border-radius:6px; text-decoration:none;
+  overflow-wrap:anywhere; transition:background .2s,border-color .2s;
+}
+.multi-tile .tile-links a:hover, .multi-tile .tile-links a:focus-visible { background:rgba(24,99,163,.97); border-color:#81c9ff; }
+.multi-tile a:focus-visible { outline:2px solid #80caff; outline-offset:-2px; }
+.multi-tile .tile-links a:last-child:nth-child(odd) {grid-column:1/-1;}
+@media(max-width:1000px) { body,html{height:auto;min-height:100%;} .icon-container {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:220px;height:auto;min-height:100vh;} }
+@media(max-width:540px) { .icon-container{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px;} .icon-container>.icon-button{margin:5px;} }
+</style></head>
+<body>
 <div class="icon-container">
+<!-- Row 1: Core learning and roadmap -->
+<div aria-label="LeetCode" class="icon-button multi-tile" role="group"><a aria-label="LeetCode home" class="tile-logo" href="https://leetcode.com/" title="LeetCode"><img alt="LeetCode" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://miro.medium.com/1*0HMd3UBqpu478hk_HbhEaA.png"/></a><div class="tile-links"><a href="https://leetcode.com/" title="LeetCode — DSA">DSA</a><a href="https://leetcode.com/studyplan/top-sql-50/" title="LeetCode — SQL 50">SQL 50</a><a href="https://leetcode.com/studyplan/graph-theory/" title="LeetCode — Graphs">Graphs</a><a href="https://leetcode.com/studyplan/dynamic-programming/" title="LeetCode — DP">DP</a></div></div>
+<div aria-label="Hello Interview" class="icon-button multi-tile" role="group"><a aria-label="Hello Interview home" class="tile-logo" href="https://www.hellointerview.com/practice/system-design" title="Hello Interview"><img alt="Hello Interview" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://play-lh.googleusercontent.com/Agb_n3MYGT6ITymesLnuQFj11TU-pIM3dNs3EwEO8-UayhbJTBaeW0lB8GWGfAhlNjP_n3jXAFvnJnYYTmEh=s0-br30"/></a><div class="tile-links"><a href="https://www.hellointerview.com/practice/system-design" title="Hello Interview — System Design">System Design</a><a href="https://www.hellointerview.com/practice/ai-coding" title="Hello Interview — AI Coding">AI Coding</a><a href="https://www.hellointerview.com/practice/low-level-design" title="Hello Interview — LLD">LLD</a><a href="https://www.hellointerview.com/learn" title="Hello Interview — Learn / Theory">Learn / Theory</a></div></div>
+<div aria-label="Gale Udemy" class="icon-button multi-tile" role="group"><a aria-label="Gale Udemy home" class="tile-logo" href="https://gale.udemy.com/home/my-courses/learning/" title="Gale Udemy"><img alt="Gale Udemy" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://commons.wikimedia.org/wiki/Special:FilePath/Udemy_logo.svg"/></a><div class="tile-links"><a href="https://gale.udemy.com/home/my-courses/learning/" title="Gale Udemy — My Courses">My Courses</a><a href="https://gale.udemy.com/organization/home/" title="Gale Udemy — Catalog">Catalog</a></div></div>
+<div aria-label="Winter Roadmap"
+     class="icon-button multi-tile"
+     role="group">
 
-    <!-- =========================== -->
-    <!-- ROW 1: CORE LEARNING        -->
-    <!-- =========================== -->
+    <a aria-label="Winter Roadmap home"
+       class="tile-logo"
+       href="./ANGEL_Ops_Winter_Roadmap.pdf"
+       target="_blank"
+       rel="noopener noreferrer"
+       title="Winter Roadmap">
 
-    <!-- 1. LeetCode + SQL -->
-    <div class="icon-button shortcut-pair">
-        <a href="https://leetcode.com/"
-           class="pair-primary">
-            <img src="https://miro.medium.com/1*0HMd3UBqpu478hk_HbhEaA.png"
-                 alt="LeetCode">
-            <span class="pair-label">DSA</span>
+        <img alt="Winter Roadmap"
+             onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='"
+             src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2214%22%20fill%3D%22%23182b42%22/%3E%3Cpath%20d%3D%22M27%2014h32l16%2016v56H27z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M59%2014v16h16%22%20fill%3D%22%23a8c1d7%22/%3E%3Crect%20x%3D%2219%22%20y%3D%2248%22%20width%3D%2262%22%20height%3D%2223%22%20rx%3D%224%22%20fill%3D%22%23b91c1c%22/%3E%3Ctext%20x%3D%2250%22%20y%3D%2264%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%3EPDF%3C/text%3E%3C/svg%3E"/>
+    </a>
+
+    <div class="tile-links">
+
+        <a href="./ANGEL_Ops_Winter_Roadmap.pdf"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="View Winter Roadmap">
+            View PDF
         </a>
 
-        <a href="https://leetcode.com/studyplan/top-sql-50/"
-           class="pair-label pair-secondary">
-            SQL 50
+        <a href="./ANGEL_Ops_Winter_Roadmap.pdf"
+           download
+           title="Download Winter Roadmap">
+            Download
         </a>
+
     </div>
-
-    <!-- 2. Hello Interview + AI Coding -->
-    <div class="icon-button shortcut-pair">
-        <a href="https://www.hellointerview.com/practice/overview"
-           class="pair-primary">
-            <img src="https://play-lh.googleusercontent.com/Agb_n3MYGT6ITymesLnuQFj11TU-pIM3dNs3EwEO8-UayhbJTBaeW0lB8GWGfAhlNjP_n3jXAFvnJnYYTmEh=s0-br30"
-                 alt="Hello Interview">
-            <span class="pair-label">System Design</span>
-        </a>
-
-        <a href="https://www.hellointerview.com/practice/ai-coding"
-           class="pair-label pair-secondary">
-            AI Coding
-        </a>
-    </div>
-
-    <!-- 3. Gale Udemy -->
-    <div class="icon-button shortcut-pair">
-        <a href="https://gale.udemy.com/home/my-courses/learning/"
-           class="pair-primary">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Udemy_logo.svg"
-                 alt="Udemy">
-            <span class="pair-label">My Courses</span>
-        </a>
-
-        <a href="https://gale.udemy.com/organization/home/"
-           class="pair-label pair-secondary">
-            Catalog
-        </a>
-    </div>
-
-    <!-- 4. Winter Roadmap -->
-    <a href="ANGEL_Ops_Winter_Roadmap_3.0.pdf"
-       class="icon-button">
-        <img src="https://cdn.simpleicons.org/adobeacrobatreader/FF0000"
-             alt="Winter Roadmap">
-        <span class="shortcut-label">
-            Winter Roadmap
-        </span>
-    </a>
-
-    <!-- 5. NeetCode -->
-    <a href="https://neetcode.io/"
-       class="icon-button">
-        <img src="https://lh3.googleusercontent.com/CHKNh4u4LA3omJw37JKrlFWK2Q8SvyiVgTiXDYIIjVnTB8skIvfQ98xQlPhG30VuxDNWxzpUvjiI10e_jhocVEjB=s128-rj-sc0x00ffffff"
-             alt="NeetCode">
-        <span class="shortcut-label">NeetCode</span>
-    </a>
-
-    <!-- 6. Existing Clock -->
-    <div class="icon-button">
-        <div id="show">Time</div>
-        <div id="clock"></div>
-    </div>
-
-
-    <!-- =========================== -->
-    <!-- ROW 2: RESOURCES & AI       -->
-    <!-- =========================== -->
-
-    <!-- 7. Tech Interview Handbook -->
-    <a href="https://www.techinterviewhandbook.org/"
-       class="icon-button">
-        <img src="https://www.techinterviewhandbook.org/img/logo.svg"
-             alt="Tech Interview Handbook">
-        <span class="shortcut-label">
-            Interview Handbook
-        </span>
-    </a>
-
-    <!-- 8. HackerRank -->
-    <a href="https://www.hackerrank.com/domains/python"
-       class="icon-button">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/HackerRank_Icon-1000px.png"
-             alt="HackerRank">
-        <span class="shortcut-label">HackerRank</span>
-    </a>
-
-    <!-- 9. Roadmap.sh -->
-    <a href="https://roadmap.sh/"
-       class="icon-button">
-        <img src="https://cdn.simpleicons.org/roadmapdotsh/ffffff"
-             alt="Roadmap.sh">
-        <span class="shortcut-label">Roadmap.sh</span>
-    </a>
-
-    <!-- 10. YouTube Playlists -->
-    <a href="https://www.youtube.com/feed/playlists"
-       class="icon-button">
-        <img src="https://cdn.simpleicons.org/youtube/FF0000"
-             alt="YouTube">
-        <span class="shortcut-label">
-            YouTube Playlists
-        </span>
-    </a>
-
-    <!-- 11. Claude Code Resources -->
-    <a href="https://drive.google.com/drive/folders/131PgyO4-4n9Ny-OrdRjfkx5QrocbhKZF?usp=drive_link"
-       class="icon-button">
-        <img src="https://external-preview.redd.it/claude-code-v0-86MxfNlRrfEltsvsMwQKkuaptKciLClI0-fCUKtdsSc.jpeg?auto=webp&s=6d5a443c8de19280fa733bff9b472e784b193e52"
-             alt="Claude Code">
-        <span class="shortcut-label">Claude Code</span>
-    </a>
-
-    <!-- 12. Ollama -->
-    <a href="https://ollama.com/search"
-       class="icon-button">
-        <img src="https://cdn.simpleicons.org/ollama/ffffff"
-             alt="Ollama">
-        <span class="shortcut-label">
-            Ollama Models
-        </span>
-    </a>
-
-
-    <!-- =========================== -->
-    <!-- ROW 3: CLOUD & CAREER       -->
-    <!-- =========================== -->
-
-    <!-- 13. Personal GitHub -->
-    <a href="https://github.com/angelshresthacs"
-       class="icon-button">
-        <img src="https://cdn.simpleicons.org/github/ffffff"
-             alt="GitHub">
-        <span class="shortcut-label">My GitHub</span>
-    </a>
-
-    <!-- 14. AWS Console -->
-    <a href="https://aws.amazon.com/console"
-       class="icon-button">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Amazon_Web_Services_Logo.svg"
-             alt="AWS">
-        <span class="shortcut-label">AWS Console</span>
-    </a>
-
-    <!-- 15. Terraform Registry -->
-    <a href="https://registry.terraform.io/"
-       class="icon-button">
-        <img src="https://cdn.simpleicons.org/terraform/844FBA"
-             alt="Terraform">
-        <span class="shortcut-label">
-            Terraform Registry
-        </span>
-    </a>
-
-    <!-- 16. Azure -->
-    <a href="https://portal.azure.com/"
-       class="icon-button">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Microsoft_Azure.svg/1280px-Microsoft_Azure.svg.png"
-             alt="Microsoft Azure">
-        <span class="shortcut-label">
-            Azure Portal
-        </span>
-    </a>
-
-    <!-- 17. Summer 2027 Internships -->
-    <a href="https://github.com/SimplifyJobs/Summer2027-Internships"
-       class="icon-button">
-        <img src="https://github.com/SimplifyJobs.png?size=200"
-             alt="SimplifyJobs">
-        <span class="shortcut-label">
-            Summer 2027 Internships
-        </span>
-    </a>
-
-    <!-- 18. Handshake -->
-    <a href="https://app.joinhandshake.com/stu/postings"
-       class="icon-button">
-        <img src="https://images.g2crowd.com/uploads/product/image/large_detail/large_detail_ba150054946b4277bc1c2bd4acfd8838/handshake-for-employers.jpg"
-             alt="Handshake">
-        <span class="shortcut-label">Handshake</span>
-    </a>
-
+</div><div aria-label="NeetCode" class="icon-button multi-tile" role="group"><a aria-label="NeetCode home" class="tile-logo" href="https://neetcode.io/" title="NeetCode"><img alt="NeetCode" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://lh3.googleusercontent.com/CHKNh4u4LA3omJw37JKrlFWK2Q8SvyiVgTiXDYIIjVnTB8skIvfQ98xQlPhG30VuxDNWxzpUvjiI10e_jhocVEjB=s128-rj-sc0x00ffffff"/></a><div class="tile-links"><a href="https://neetcode.io/" title="NeetCode — NeetCode">NeetCode</a><a href="https://neetcode.io/practice/practice/neetcode150" title="NeetCode — 150">150</a><a href="https://neetcode.io/practice/practice/neetcode250" title="NeetCode — 250">250</a><a href="https://neetcode.io/roadmap" title="NeetCode — Roadmap">Roadmap</a></div></div>
+<div class="icon-button">
+<div id="show">Time</div>
+<div id="clock"></div>
 </div>
+<!-- Row 2: References and AI engineering -->
+<div aria-label="Interview Resources" class="icon-button multi-tile" role="group"><a aria-label="Interview Resources home" class="tile-logo" href="https://www.techinterviewhandbook.org/" title="Interview Resources"><img alt="Interview Resources" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://www.techinterviewhandbook.org/img/logo.svg"/></a><div class="tile-links"><a href="https://www.techinterviewhandbook.org/" title="Interview Resources — Handbook">Handbook</a><a href="https://github.com/donnemartin/system-design-primer" title="Interview Resources — System Design">System Design</a><a href="https://excalidraw.com/" title="Interview Resources — Excalidraw">Excalidraw</a><a href="https://www.hellointerview.com/practice/overview" title="Interview Resources — Interview Prep">Interview Prep</a></div></div>
+<div aria-label="SQL &amp; Practice" class="icon-button multi-tile" role="group"><a aria-label="SQL &amp; Practice home" class="tile-logo" href="https://www.hackerrank.com/domains/python" title="SQL &amp; Practice"><img alt="SQL &amp; Practice" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://upload.wikimedia.org/wikipedia/commons/4/40/HackerRank_Icon-1000px.png"/></a><div class="tile-links"><a href="https://www.hackerrank.com/domains/python" title="SQL &amp; Practice — Python">Python</a><a href="https://www.hackerrank.com/domains/sql" title="SQL &amp; Practice — SQL">SQL</a><a href="https://pgexercises.com/" title="SQL &amp; Practice — PG Exercises">PG Exercises</a><a href="https://www.postgresql.org/docs/" title="SQL &amp; Practice — Postgres Docs">Postgres Docs</a></div></div>
+<div aria-label="Roadmap.sh" class="icon-button multi-tile" role="group"><a aria-label="Roadmap.sh home" class="tile-logo" href="https://roadmap.sh/" title="Roadmap.sh"><img alt="Roadmap.sh" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Erlangen_Bundesautobahn_73_Auffahrt_Luftbild-20230422-RM-165734.jpg/1280px-Erlangen_Bundesautobahn_73_Auffahrt_Luftbild-20230422-RM-165734.jpg"/></a><div class="tile-links"><a href="https://roadmap.sh/" title="Roadmap.sh — All Roadmaps">All Roadmaps</a><a href="https://roadmap.sh/backend" title="Roadmap.sh — Backend">Backend</a><a href="https://roadmap.sh/devops" title="Roadmap.sh — DevOps">DevOps</a><a href="https://roadmap.sh/system-design" title="Roadmap.sh — System Design">System Design</a></div></div>
+<div aria-label="YouTube Learning" class="icon-button multi-tile" role="group"><a aria-label="YouTube Learning home" class="tile-logo" href="https://www.youtube.com/feed/playlists" title="YouTube Learning"><img alt="YouTube Learning" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe5B150YaTzAhnoinwDofQ6LPqIb2vOvgh2A&amp;s"/></a><div class="tile-links"><a href="https://www.youtube.com/feed/playlists" title="YouTube Learning — Playlists">Playlists</a><a href="https://www.youtube.com/results?search_query=Hussein+Nasser+backend+engineering" title="YouTube Learning — Backend">Backend</a><a href="https://www.youtube.com/results?search_query=CMU+15-445+database+systems" title="YouTube Learning — Database">Database</a><a href="https://www.youtube.com/results?search_query=MIT+6.006+algorithms" title="YouTube Learning — Algorithms">Algorithms</a></div></div>
+<div aria-label="Claude Code" class="icon-button multi-tile" role="group"><a aria-label="Claude Code home" class="tile-logo" href="https://drive.google.com/drive/folders/131PgyO4-4n9Ny-OrdRjfkx5QrocbhKZF?usp=drive_link" title="Claude Code"><img alt="Claude Code" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://external-preview.redd.it/claude-code-v0-86MxfNlRrfEltsvsMwQKkuaptKciLClI0-fCUKtdsSc.jpeg?auto=webp&amp;s=6d5a443c8de19280fa733bff9b472e784b193e52"/></a><div class="tile-links"><a href="https://drive.google.com/drive/folders/131PgyO4-4n9Ny-OrdRjfkx5QrocbhKZF?usp=drive_link" title="Claude Code — My Resources">My Resources</a><a href="https://code.claude.com/docs/" title="Claude Code — Claude Docs">Claude Docs</a><a href="https://modelcontextprotocol.io/" title="Claude Code — MCP Docs">MCP Docs</a><a href="https://www.hellointerview.com/practice/ai-coding" title="Claude Code — AI Practice">AI Practice</a></div></div>
+<div aria-label="Local AI" class="icon-button multi-tile" role="group"><a aria-label="Local AI home" class="tile-logo" href="https://ollama.com/search" title="Local AI"><img alt="Local AI" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://cdn.simpleicons.org/ollama/ffffff"/></a><div class="tile-links"><a href="https://ollama.com/search" title="Local AI — Models">Models</a><a href="https://docs.ollama.com/" title="Local AI — Ollama Docs">Ollama Docs</a><a href="https://huggingface.co/models" title="Local AI — Hugging Face">Hugging Face</a><a href="https://docs.nvidia.com/cuda/" title="Local AI — CUDA Docs">CUDA Docs</a></div></div>
+<!-- Row 3: Infrastructure and career -->
+<div aria-label="GitHub" class="icon-button multi-tile" role="group"><a aria-label="GitHub home" class="tile-logo" href="https://github.com/angelshresthacs" title="GitHub"><img alt="GitHub" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZfLuviePOqQJ1yuhvxr80AsqV91Btr2rqZw&amp;s"/></a><div class="tile-links"><a href="https://github.com/angelshresthacs" title="GitHub — My GitHub">My GitHub</a><a href="https://github.com/angelshresthacs?tab=repositories" title="GitHub — Repositories">Repositories</a><a href="https://docs.github.com/en/actions" title="GitHub — Actions Docs">Actions Docs</a><a href="https://github.com/pulls" title="GitHub — Pull Requests">Pull Requests</a></div></div>
+<div aria-label="AWS" class="icon-button multi-tile" role="group"><a aria-label="AWS home" class="tile-logo" href="https://aws.amazon.com/console" title="AWS"><img alt="AWS" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="data:image/png;base64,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"/></a><div class="tile-links"><a href="https://aws.amazon.com/console" title="AWS — AWS Console">AWS Console</a><a href="https://skillbuilder.aws/" title="AWS — Skill Builder">Skill Builder</a><a href="https://aws.amazon.com/certification/certified-solutions-architect-associate/" title="AWS — SAA Exam">SAA Exam</a><a href="https://console.aws.amazon.com/billing/home" title="AWS — Billing">Billing</a></div></div>
+<div aria-label="Terraform" class="icon-button multi-tile" role="group"><a aria-label="Terraform home" class="tile-logo" href="https://registry.terraform.io/" title="Terraform"><img alt="Terraform" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://cdn.simpleicons.org/terraform/844FBA"/></a><div class="tile-links"><a href="https://registry.terraform.io/" title="Terraform — Registry">Registry</a><a href="https://developer.hashicorp.com/terraform/docs" title="Terraform — Terraform Docs">Terraform Docs</a><a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs" title="Terraform — AWS Provider">AWS Provider</a><a href="https://developer.hashicorp.com/terraform/tutorials/aws-get-started" title="Terraform — AWS Tutorials">AWS Tutorials</a></div></div>
+<div aria-label="Azure" class="icon-button multi-tile" role="group"><a aria-label="Azure home" class="tile-logo" href="https://portal.azure.com/" title="Azure"><img alt="Azure" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Microsoft_Azure.svg/1280px-Microsoft_Azure.svg.png"/></a><div class="tile-links"><a href="https://portal.azure.com/" title="Azure — Azure Portal">Azure Portal</a><a href="https://learn.microsoft.com/training/" title="Azure — Microsoft Learn">Microsoft Learn</a><a href="https://learn.microsoft.com/azure/" title="Azure — Azure Docs">Azure Docs</a></div></div>
+<div aria-label="Internship Search" class="icon-button multi-tile" role="group"><a aria-label="Internship Search home" class="tile-logo" href="https://github.com/SimplifyJobs/Summer2027-Internships" title="Internship Search"><img alt="Internship Search" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://github.com/SimplifyJobs.png?size=200"/></a><div class="tile-links"><a href="https://github.com/SimplifyJobs/Summer2027-Internships" title="Internship Search — 2027 Internships">2027 Internships</a><a href="https://www.linkedin.com/jobs/" title="Internship Search — LinkedIn Jobs">LinkedIn Jobs</a><a href="https://simplify.jobs/" title="Internship Search — Simplify">Simplify</a><a href="https://github.com/SimplifyJobs" title="Internship Search — GitHub Tracker">GitHub Tracker</a></div></div>
+<div aria-label="Backend Engineering" class="icon-button multi-tile" role="group"><a aria-label="Backend Engineering home" class="tile-logo" href="https://fastapi.tiangolo.com/" title="Backend Engineering"><img alt="Backend Engineering" onerror="this.onerror=null;this.src='https://media.istockphoto.com/id/890080696/vector/no-sign-empty-red-crossed-out-circle-vector-icon.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=6wh33jC9ujB9LAHXjh9iLJM7HUZUP1ocZ2bR4uH0Qvw='" src="https://cdn.simpleicons.org/fastapi/009688"/></a><div class="tile-links"><a href="https://fastapi.tiangolo.com/" title="Backend Engineering — FastAPI">FastAPI</a><a href="https://docs.pydantic.dev/latest/" title="Backend Engineering — Pydantic">Pydantic</a><a href="https://redis.io/docs/latest/" title="Backend Engineering — Redis Docs">Redis Docs</a><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API" title="Backend Engineering — WebRTC">WebRTC</a></div></div>
+</div>
+<script src="script.js"></script>
+<script>
+        // Fallback clock for standalone use if the original script is missing.
+        (() => {
+            const clock = document.getElementById('clock');
+            if (!clock || clock.textContent.trim()) return;
+            const update = () => {
+                clock.textContent = new Date().toLocaleTimeString([], {
+                    hour: '2-digit', minute: '2-digit', hour12: false
+                });
+            };
+            update();
+            setInterval(update, 1000);
+        })();
+    </script>
+</body>
+</html>
